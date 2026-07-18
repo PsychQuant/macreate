@@ -1,0 +1,29 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Editor / tooling
+*.swp
+*~
+.idea/
+.vscode/
+
+# Build artifacts
+.build/
+DerivedData/
+*.o
+*.dSYM/
+
+# Secrets (never commit — keychain / notary profile handle these)
+*.p8
+*.p12
+.env
+.env.*
+
+# Raw third-party verbatim (git privacy boundary — CLAUDE.md)
+*.srt
+*.mp3
+*.m4a
+*.wav
+**/*_notes.md

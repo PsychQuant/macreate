@@ -1,0 +1,33 @@
+# macreate
+
+原生 macOS **創作／媒體**工具集與 Claude Code plugin marketplace，涵蓋 2D 圖形、3D、音訊的自動化 MCP server。macdoc（文件處理）的創作側雙生子。
+
+> 🚧 **建置中（under construction）** — 目前為 private，Phase 1 上線前轉 public。建置計畫追蹤於本 repo issue #1。
+
+## 定位
+
+| | macdoc | **macreate** |
+|--|--------|--------------|
+| 主題 | 文件處理（Word / PDF / PowerPoint + OCR） | 創作／媒體（2D 圖形 / 3D / 音訊） |
+| 品牌軸 | mac + doc | mac + create |
+
+## 規劃成員（全媒體）
+
+| Plugin | 領域 | 狀態 |
+|--------|------|------|
+| `che-pixel-mcp` | 點陣影像（Pixelmator Pro 自動化） | Phase 1（已 release，待轉 public + 遷入） |
+| `che-svg-mcp` | 向量圖形（SVG 編輯／路徑／形狀） | Phase 1（已 release，待遷入） |
+| `che-creative-suite` | 協調 pixel + svg 的圖形工作流（router + agent，無 binary） | Phase 1（待遷入） |
+| `che-blender-mcp` | 3D（Blender） | Phase 2（尚無 release，待 onboarding） |
+| `che-logic-pro-mcp` | 音訊（Logic Pro） | Phase 2（尚無 release，待 onboarding） |
+
+## 安裝（Phase 1 上線後）
+
+```bash
+claude plugin marketplace add PsychQuant/macreate
+claude plugin install che-pixel-mcp@macreate   # 或 che-svg-mcp / che-creative-suite
+```
+
+MCP plugins 的 wrapper 會自動從各 repo 的 GitHub Releases 下載 universal binary，並在安裝前強制驗證 sha256 與 Developer ID 簽章鏈（Team `6W377FS7BS`）；驗證不過即拒裝。
+
+> 遷移註記：`che-pixel-mcp` / `che-svg-mcp` / `che-creative-suite` 原先發布於 `psychquant-claude-plugins` marketplace，自遷移完成起以本 marketplace 為準。
