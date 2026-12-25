@@ -15,7 +15,8 @@ check_binary() {
         fi
     done
 
-    echo "MISSING $DISPLAY_NAME — install: /mcp-tools:mcp-deploy in the $DISPLAY_NAME project directory"
+    # The plugin's wrapper downloads the binary, so right after the install it is still missing
+    echo "MISSING $DISPLAY_NAME — install: claude plugin install $DISPLAY_NAME@macreate (already installed: the binary is downloaded when its MCP server first starts)"
     return 1
 }
 
