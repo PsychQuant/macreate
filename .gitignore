@@ -27,3 +27,6 @@ DerivedData/
 *.m4a
 *.wav
 **/*_notes.md
+
+# Spectra app data
+.spectra/

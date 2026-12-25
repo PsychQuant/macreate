@@ -25,7 +25,8 @@ Auto-triggered — 當使用者提到圖形編輯、設計、影像處理時自�
 
 ```bash
 # 安裝完整套件
-/plugin install che-svg-mcp@PsychQuant/psychquant-claude-plugins
-/plugin install che-pixel-mcp@PsychQuant/psychquant-claude-plugins
-/plugin install che-creative-suite@PsychQuant/psychquant-claude-plugins
+claude plugin marketplace add PsychQuant/macreate
+claude plugin install che-svg-mcp@macreate
+claude plugin install che-pixel-mcp@macreate
+claude plugin install che-creative-suite@macreate
 ```
