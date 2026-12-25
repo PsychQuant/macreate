@@ -28,7 +28,7 @@
     },
     {
       "name": "che-creative-suite",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "Creative Suite — 協調 che-svg-mcp（向量）與 che-pixel-mcp（點陣）的圖形處理工作流，含 creative-router skill 與 creative-agent",
       "author": {
         "name": "Che Cheng"
