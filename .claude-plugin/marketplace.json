@@ -9,7 +9,7 @@
   "plugins": [
     {
       "name": "che-pixel-mcp",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "description": "Pixel MCP Server — Swift 原生 Core Image 操作，36 個工具，200+ 濾鏡，Session-based 點陣圖形編輯",
       "author": {
         "name": "Che Cheng"
@@ -19,7 +19,7 @@
     },
     {
       "name": "che-svg-mcp",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "description": "SVG MCP Server — Swift 原生 XML 操作，33 個工具，Session-based 向量圖形編輯",
       "author": {
         "name": "Che Cheng"
