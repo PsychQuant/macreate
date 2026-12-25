@@ -1,19 +1,29 @@
 #!/bin/bash
-# Checks that every plugin hook in this repository starts when the path of the plugin contains a space.
+# Checks that the plugin hooks of this repository start when the path of the plugin contains a space.
 #
 #   bash tests/plugin-hooks/test.sh [<plugins directory>]
 #
-# Claude Code gives the command of a hook to /bin/sh as it is written, and the shell reads CLAUDE_PLUGIN_ROOT from the
-# environment. So this test accepts one form only, the whole command being a path in double quotes:
+# It checks these four things and nothing else:
+#   1. Every hook in hooks/hooks.json of a plugin has the one form this test accepts: type "command", no field other
+#      than type, command and timeout, and as the whole command a script of the plugin in double quotes,
+#      "${CLAUDE_PLUGIN_ROOT}/hooks/<script>". Claude Code gives the command to /bin/sh as it is written, so with this
+#      form status 0 means that the script ran.
+#   2. The script exits with status 0 and prints the same text from a path without a space and from one with a space.
+#   3. No plugin.json declares hooks.
+#   4. There is at least one hook, and the hook of the spec's example is there and ends with the line the example gives
+#      (the line is not compared when /usr/local/bin holds one of the two binaries).
+# A hook in any other form fails, also a correct one ("args", parameters, "|| true"): extend this test first.
 #
-#   "${CLAUDE_PLUGIN_ROOT}/hooks/<script>"
+# It does not check these six things, so a PASS says nothing about them:
+#   1. Whether Claude Code accepts the declaration: the name of the event, the matcher, the value of timeout, a NUL
+#      character in the command.
+#   2. Hooks declared in marketplace.json or in the frontmatter of a skill, a command or an agent.
+#   3. Whether an installed plugin has the same files: symbolic links, and files that are not in git.
+#   4. The printed text when TMPDIR or the directory name of the plugin contains a space: then both paths have one.
+#   5. Hooks of one plugin that depend on each other: they run one after the other on the same copy.
+#   6. Scripts that need the event on stdin or other environment variables: they get neither.
 #
-# With that form, status 0 means that the script ran. Every other form fails here, also a correct one ("args",
-# parameters, "|| true", a hook in plugin.json): extend this test before you use it. An earlier version ran any
-# command and compared the output, and passed hooks that had not started.
-#
-# The scripts get no event on stdin, a small environment and a new, empty HOME. They run as you, so use this only on
-# plugins you trust.
+# The scripts run as you, with a new, empty HOME, so use this only on plugins you trust.
 #
 # spectra-scenario: plugin-hooks / Install path with a space / SessionStart hook of che-creative-suite
 set -u
@@ -26,7 +36,7 @@ TMP="$(mktemp -d "${TMPDIR:-/tmp}/plugin-hooks.XXXXXX")" || exit 2
 trap 'rm -rf "$TMP"' EXIT
 TMP="$(cd "$TMP" && pwd -P)" || exit 2   # the path a script sees when it asks for its own directory
 
-FORM='^"\$\{CLAUDE_PLUGIN_ROOT\}/[A-Za-z0-9._/-]+"$'
+FORM='^"\$\{CLAUDE_PLUGIN_ROOT\}/hooks/[A-Za-z0-9_-][A-Za-z0-9._-]*"$'
 
 # The example of the spec: with neither binary on this Mac, the dependency check ends with this line. The check also
 # looks in /usr/local/bin, which an empty HOME does not hide.
