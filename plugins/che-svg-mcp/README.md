@@ -5,16 +5,16 @@
 ## Session 生命週期
 
 ```
-create_document / open_document → 取得 doc_id
+create_svg / open_svg → 取得 doc_id
 add_rect / add_circle / ... → 編輯
-save_document → 寫入檔案
-close_document → 釋放記憶體
+save_svg → 寫入檔案
+close_svg → 釋放記憶體
 ```
 
 ## 工具一覽（33 個）
 
 ### 文件管理 (5)
-`create_document`, `open_document`, `save_document`, `close_document`, `list_documents`
+`create_svg`, `open_svg`, `save_svg`, `close_svg`, `list_documents`
 
 ### 元素建立 (10)
 `add_rect`, `add_circle`, `add_ellipse`, `add_line`, `add_polyline`, `add_polygon`, `add_path`, `add_text`, `add_image`, `add_group`
@@ -23,7 +23,7 @@ close_document → 釋放記憶體
 `list_elements`, `get_element`, `modify_element`, `delete_element`, `move_element`, `duplicate_element`
 
 ### 變形 (1)
-`transform_element` — translate, rotate, scale, skewX, skewY
+`transform` — translate, rotate, scale, skewX, skewY
 
 ### 樣式 (1)
 `set_style` — fill, stroke, opacity, font 等
@@ -38,10 +38,10 @@ close_document → 釋放記憶體
 `get_preview`, `get_svg_info`
 
 ### 批次操作 (2)
-`batch_set_style`, `batch_transform`
+`batch_style`, `batch_transform`
 
 ### 工具 (2)
-`get_svg_source`, `get_document_stats`
+`set_viewbox`, `get_svg_text`
 
 ## 技術細節
 
