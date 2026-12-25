@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 - 設定目錄或 plugin 的路徑含空白時，SessionStart 的依賴檢查現在會執行（#8）。原本的路徑沒有引號，會被 shell 切開。
+- README 的安裝指令改成從 macreate 安裝（#9）。
 
 ## [0.1.0] - (date unknown — please fill in)
 
