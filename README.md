@@ -28,6 +28,6 @@ claude plugin marketplace add PsychQuant/macreate
 claude plugin install che-pixel-mcp@macreate   # 或 che-svg-mcp / che-creative-suite
 ```
 
-MCP plugins 的 wrapper 會自動從各 repo 的 GitHub Releases 下載 universal binary，並在安裝前強制驗證 sha256 與 Developer ID 簽章鏈（Team `6W377FS7BS`）；驗證不過即拒裝。
+MCP plugins 的 wrapper 會自動從各 repo 的 GitHub Releases 下載 universal binary，並比對 release 公布的 SHA-256：不符就不安裝；讀不到公布的值時照裝，並在 stderr 註明未檢查。wrapper 不驗證 Developer ID 簽章，目前的 v0.1.0 binary 是 ad-hoc 簽署。
 
-> 遷移註記：`che-pixel-mcp` / `che-svg-mcp` / `che-creative-suite` 原先發布於 `psychquant-claude-plugins` marketplace，自遷移完成起以本 marketplace 為準。
+> 遷移註記：`che-pixel-mcp` / `che-svg-mcp` / `che-creative-suite` 原先發布於 `psychquant-claude-plugins` marketplace，自遷移完成起以本 marketplace 為準。從那邊裝過的人請先解除舊的安裝，例如 `claude plugin uninstall che-pixel-mcp@psychquant-claude-plugins`：兩份 wrapper 共用 `~/bin` 裡的同一個 binary，新舊並存時會輪流重新下載。
