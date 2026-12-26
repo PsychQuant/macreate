@@ -48,5 +48,5 @@ close_document → 釋放記憶體
 - **語言**: Swift
 - **XML**: Foundation XMLDocument/XMLElement
 - **匯出**: AppKit (NSImage → PNG, CGContext → PDF)
-- **平台**: macOS 13.0+
+- **平台**: macOS 15.0+（更舊的系統會裝 0.1.0）
 - **GitHub**: https://github.com/PsychQuant/che-svg-mcp
