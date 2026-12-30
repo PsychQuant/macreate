@@ -11,6 +11,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-26
+
+### Changed
+
+- 改用 ChePixelMCP 0.2.0：伺服器閒置時不再耗用 CPU（之前每個 session 每 10 毫秒檢查一次輸入），並支援 MCP 2026-07-28。需要 macOS 15；macOS 13 和 14 會留在 0.1.0。見 [release notes](https://github.com/PsychQuant/che-pixel-mcp/releases/tag/v0.2.0)。
+
 ## [0.1.2] - 2026-12-25
 
 ### Fixed
