@@ -54,5 +54,5 @@ PixelDocument     ← CIImage lazy pipeline（不到 export 不運算）
 - **語言**: Swift
 - **影像引擎**: Core Image (lazy CIImage pipeline)
 - **匯出**: AppKit + CGImageDestination
-- **平台**: macOS 13.0+
+- **平台**: macOS 15.0+（更舊的系統會裝 0.1.0）
 - **GitHub**: https://github.com/PsychQuant/che-pixel-mcp
