@@ -11,6 +11,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- 缺少 pixel 或 svg 的 binary 時，SessionStart 的依賴檢查給的安裝指令改成 `claude plugin install <plugin>@macreate`，並說明 binary 會在 MCP server 第一次啟動時下載（#12）。原本的指令來自另一個 plugin，從 macreate 安裝的人用不了。
+
 ## [0.1.1] - 2026-12-25
 
 ### Fixed
